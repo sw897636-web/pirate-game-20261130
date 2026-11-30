@@ -6,7 +6,7 @@ import { PLAYER } from './config.js';
 
 export const BALL_GRAVITY_PEAK = 46;
 
-export function createBalls() {
+export function createBalls(random) {
   const balls = [];
   return {
     balls,
@@ -15,8 +15,8 @@ export function createBalls() {
       const dy = targetY - fromY;
       const dist = Math.hypot(dx, dy) || 1;
       const jitter = spread || 0;
-      const tx = targetX + (Math.random() - 0.5) * jitter;
-      const ty = targetY + (Math.random() - 0.5) * jitter;
+      const tx = targetX + (random() - 0.5) * jitter;
+      const ty = targetY + (random() - 0.5) * jitter;
       balls.push({
         x: fromX, y: fromY, z: 0,
         sx: fromX, sy: fromY, tx, ty,

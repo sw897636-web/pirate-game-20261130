@@ -38,7 +38,7 @@ function distTo(x1, y1, x2, y2) {
 
 export function createWorld(random) {
   const wind = createWind(random);
-  const balls = createBalls();
+  const balls = createBalls(random);
   const splashes = [];
   const trail = [];
   let trailTimer = 0;
